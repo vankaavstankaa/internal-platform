@@ -1,0 +1,12 @@
+# Custom TruffleHog detector for internal platform tokens
+# Usage: trufflehog git file://. --config=detector_config.yaml
+detectors:
+  - name: VankavstankaPlatformToken
+    keywords:
+      - org_tok
+    regex:
+      token: '\b(org_tok_(?:prod|staging|dev)_[0-9a-z]{17})\b'
+    exclude_words:
+      - example
+      - placeholder
+      - test_token

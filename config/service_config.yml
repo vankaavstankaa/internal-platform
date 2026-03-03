@@ -1,0 +1,19 @@
+# Analytics worker service configuration
+service_name: analytics-worker
+environment: production
+version: "1.4.2"
+
+# Internal platform access tokens
+# Format: org_tok_{env}_{17-char-id}
+platform_token: "org_tok_prod_a3f8x2k9m1p5q7r4t"
+reporting_token: "org_tok_prod_b7c2d6e1h4j8n3s9w"
+
+database:
+  host: analytics-db.internal
+  port: 5432
+  name: analytics_prod
+  pool_size: 10
+
+logging:
+  level: INFO
+  format: json
